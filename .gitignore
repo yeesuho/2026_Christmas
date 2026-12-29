@@ -1,0 +1,23 @@
+node_modules
+dist
+*.log
+__pycache__
+
+# scratch pictures from the dev harness
+docs/.tmp
+
+# reference originals stay on the author's computer (about 125 MB)
+references
+
+.claude/settings.local.json
+
+# public-domain instrument recordings, fetched by tools/audio/samples.py
+assets/audio/samples
+
+# Local credentials, deployment settings and working notes
+.env
+.env.*
+!.env.example
+.vercel/
+/.private/
+/*-claude-code.md
