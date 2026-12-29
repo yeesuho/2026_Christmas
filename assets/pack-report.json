@@ -1,0 +1,184 @@
+{
+ "armchair": {
+  "name": "armchair",
+  "rawKB": 2052,
+  "packedKB": 88,
+  "triangles": 7681,
+  "textures": "1024x1024"
+ },
+ "cat": {
+  "name": "cat",
+  "rawKB": 990,
+  "packedKB": 246,
+  "triangles": 28000,
+  "textures": ""
+ },
+ "cat_lo": {
+  "name": "cat_lo",
+  "rawKB": 349,
+  "packedKB": 99,
+  "triangles": 8960,
+  "textures": ""
+ },
+ "child": {
+  "name": "child",
+  "rawKB": 3277,
+  "packedKB": 219,
+  "triangles": 11760,
+  "textures": "1024x1024"
+ },
+ "church": {
+  "name": "church",
+  "rawKB": 2125,
+  "packedKB": 298,
+  "triangles": 42530,
+  "textures": ""
+ },
+ "cottage1": {
+  "name": "cottage1",
+  "rawKB": 3599,
+  "packedKB": 278,
+  "triangles": 13280,
+  "textures": "1024x1024"
+ },
+ "deer": {
+  "name": "deer",
+  "rawKB": 3953,
+  "packedKB": 263,
+  "triangles": 9259,
+  "textures": "1024x1024"
+ },
+ "elder": {
+  "name": "elder",
+  "rawKB": 3785,
+  "packedKB": 293,
+  "triangles": 12524,
+  "textures": "1024x1024"
+ },
+ "frame": {
+  "name": "frame",
+  "rawKB": 4998,
+  "packedKB": 445,
+  "triangles": 88318,
+  "textures": ""
+ },
+ "home": {
+  "name": "home",
+  "rawKB": 3404,
+  "packedKB": 485,
+  "triangles": 62052,
+  "textures": ""
+ },
+ "houses": {
+  "name": "houses",
+  "rawKB": 5894,
+  "packedKB": 872,
+  "triangles": 105264,
+  "textures": ""
+ },
+ "loco": {
+  "name": "loco",
+  "rawKB": 2938,
+  "packedKB": 233,
+  "triangles": 12184,
+  "textures": "1024x1024"
+ },
+ "man": {
+  "name": "man",
+  "rawKB": 3182,
+  "packedKB": 187,
+  "triangles": 12712,
+  "textures": "1024x1024"
+ },
+ "museum_front": {
+  "name": "museum_front",
+  "rawKB": 12,
+  "packedKB": 3,
+  "triangles": 118,
+  "textures": ""
+ },
+ "museum_room": {
+  "name": "museum_room",
+  "rawKB": 592,
+  "packedKB": 69,
+  "triangles": 11414,
+  "textures": ""
+ },
+ "nativity": {
+  "name": "nativity",
+  "rawKB": 3783,
+  "packedKB": 264,
+  "triangles": 20190,
+  "textures": "1024x1024"
+ },
+ "nook": {
+  "name": "nook",
+  "rawKB": 681,
+  "packedKB": 138,
+  "triangles": 22128,
+  "textures": ""
+ },
+ "props": {
+  "name": "props",
+  "rawKB": 1957,
+  "packedKB": 214,
+  "triangles": 36380,
+  "textures": ""
+ },
+ "rabbit": {
+  "name": "rabbit",
+  "rawKB": 3337,
+  "packedKB": 175,
+  "triangles": 5228,
+  "textures": "1024x1024"
+ },
+ "sleigh": {
+  "name": "sleigh",
+  "rawKB": 3451,
+  "packedKB": 253,
+  "triangles": 9269,
+  "textures": "1024x1024"
+ },
+ "snowman": {
+  "name": "snowman",
+  "rawKB": 2712,
+  "packedKB": 154,
+  "triangles": 8098,
+  "textures": "1024x1024"
+ },
+ "staff": {
+  "name": "staff",
+  "rawKB": 2628,
+  "packedKB": 155,
+  "triangles": 11776,
+  "textures": "1024x1024"
+ },
+ "stall": {
+  "name": "stall",
+  "rawKB": 3912,
+  "packedKB": 291,
+  "triangles": 11866,
+  "textures": "1024x1024"
+ },
+ "trees": {
+  "name": "trees",
+  "rawKB": 1132,
+  "packedKB": 241,
+  "triangles": 23394,
+  "textures": ""
+ },
+ "woman1": {
+  "name": "woman1",
+  "rawKB": 3220,
+  "packedKB": 210,
+  "triangles": 11676,
+  "textures": "1024x1024"
+ },
+ "woman2": {
+  "name": "woman2",
+  "rawKB": 3492,
+  "packedKB": 243,
+  "triangles": 11934,
+  "textures": "1024x1024"
+ }
+}

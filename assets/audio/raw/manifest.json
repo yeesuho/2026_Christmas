@@ -1,0 +1,312 @@
+[
+ {
+  "name": "snow_walk",
+  "kind": "steps",
+  "note": "Heard as 'walking on snow', 8/10. The best snow source: build walk, trot, run (lighter, shorter, a little higher, plus a soft powder swish) AND the rolling loop (dense, soft grains) from its slices. The separate running and rolling takes were rejected."
+ },
+ {
+  "name": "stone_paws",
+  "kind": "steps",
+  "note": "First take: soft double pats, 6/10, keep quiet and round. Second take (_b) is gritty snow on stone, usable underneath at low level."
+ },
+ {
+  "name": "stone_paws_b",
+  "kind": "steps",
+  "note": "First take: soft double pats, 6/10, keep quiet and round. Second take (_b) is gritty snow on stone, usable underneath at low level."
+ },
+ {
+  "name": "wood_paws",
+  "kind": "steps",
+  "note": "First 2.7 s are nearly silent, then 7 dull thuds, 7/10. Cat paws: keep them quiet, cut the lowest rumble."
+ },
+ {
+  "name": "ice_paws",
+  "kind": "steps",
+  "note": "Dry clicks like finger snaps, 8/10: soften the attack, low-pass around 5 kHz, keep quiet."
+ },
+ {
+  "name": "leaves_paws",
+  "kind": "steps",
+  "note": "Dry rustle, 9/10."
+ },
+ {
+  "name": "hall_shoes",
+  "kind": "steps",
+  "note": "Footsteps on a hollow floor, 8/10, has its own room reverb."
+ },
+ {
+  "name": "hall_heels",
+  "kind": "steps",
+  "note": "Hard steps in a reverberant space, 7/10: low-pass a little, keep quieter than the shoes."
+ },
+ {
+  "name": "hall_murmur",
+  "kind": "loop",
+  "note": "Hall with distant, unintelligible voices, 7/10, loud low end: high-pass near 150 Hz. The second take (_b) is steadier and works as the bed."
+ },
+ {
+  "name": "hall_murmur_b",
+  "kind": "loop",
+  "note": "Hall with distant, unintelligible voices, 7/10, loud low end: high-pass near 150 Hz. The second take (_b) is steadier and works as the bed."
+ },
+ {
+  "name": "hall_whisper",
+  "kind": "loop",
+  "note": "Muffled nearby conversation, unintelligible, 6/10. Use quietly from one spot."
+ },
+ {
+  "name": "wind",
+  "kind": "loop",
+  "note": "Heard as wind, but completely steady and heavy below 150 Hz: high-pass and add slow, irregular gusts (level and brightness together)."
+ },
+ {
+  "name": "pines",
+  "kind": "loop",
+  "note": "Swells once over 16 s, too dark: high-pass near 250 Hz so that needles hush; add slow variation."
+ },
+ {
+  "name": "fire",
+  "kind": "loop",
+  "note": "Campfire crackle, 9/10. Peaks are far above the bed: tame them a little and lift the small crackles."
+ },
+ {
+  "name": "purr",
+  "kind": "loop",
+  "note": "Both takes read more as a low growl or snore than a purr. Compare with the synthesised purr and keep whichever is gentler; a blend is fine."
+ },
+ {
+  "name": "purr_b",
+  "kind": "loop",
+  "note": "Both takes read more as a low growl or snore than a purr. Compare with the synthesised purr and keep whichever is gentler; a blend is fine."
+ },
+ {
+  "name": "train",
+  "kind": "loop",
+  "note": "Rattling and clicking, 7/10: blend quietly with the synthesised chuff."
+ },
+ {
+  "name": "jump_snow",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "jump_snow_b",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "land_snow",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "land_snow_b",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "jump_wood",
+  "kind": "shot",
+  "note": "The useful part is the scuff around 0.95 s."
+ },
+ {
+  "name": "land_wood",
+  "kind": "shot",
+  "note": "Two low thumps, 8/10; use the first or both close together."
+ },
+ {
+  "name": "shake_fur",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "ice_slip",
+  "kind": "shot",
+  "note": "Bright hiss, 7/10 but harsh: low-pass near 4 kHz, fade, keep quiet."
+ },
+ {
+  "name": "tumble",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "door_home",
+  "kind": "shot",
+  "note": "Latch, then the door moves, 9/10. There is no creak; a very soft one may be added."
+ },
+ {
+  "name": "door_home_b",
+  "kind": "shot",
+  "note": "Latch, then the door moves, 9/10. There is no creak; a very soft one may be added."
+ },
+ {
+  "name": "door_church",
+  "kind": "shot",
+  "note": "Latch and a boomy thud with hall echo, 8/10; tame the thud at 2.65 s or cut before it and add a slow deep creak."
+ },
+ {
+  "name": "knock",
+  "kind": "shot",
+  "note": "One dull knock: repeat it two or three times with small changes."
+ },
+ {
+  "name": "gift_open",
+  "kind": "shot",
+  "note": "Paper rustle with a pop at 0.15 s, 8/10; add a little sparkle."
+ },
+ {
+  "name": "star",
+  "kind": "shot",
+  "note": "Shimmering bells, 8/10."
+ },
+ {
+  "name": "star_b",
+  "kind": "shot",
+  "note": "Shimmering bells, 8/10."
+ },
+ {
+  "name": "sparkle",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "chime",
+  "kind": "shot",
+  "note": "Clear bell, 9/10."
+ },
+ {
+  "name": "church_bell",
+  "kind": "shot",
+  "note": "Deep bell, 9/10."
+ },
+ {
+  "name": "sleigh_bells",
+  "kind": "shot",
+  "note": "Jingle bells, 8/10, two takes."
+ },
+ {
+  "name": "sleigh_bells_b",
+  "kind": "shot",
+  "note": "Jingle bells, 8/10, two takes."
+ },
+ {
+  "name": "train_whistle",
+  "kind": "shot",
+  "note": "Steady soft two-note tone, 7/10: shape it into two short friendly toots."
+ },
+ {
+  "name": "meteor",
+  "kind": "shot",
+  "note": "Airy rising whoosh, 6/10, a little hiss."
+ },
+ {
+  "name": "fish_splash",
+  "kind": "shot",
+  "note": "Water drop and short splash, 7/10."
+ },
+ {
+  "name": "orange_pop",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "snowman_hop",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "snowball_burst",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "owl",
+  "kind": "shot",
+  "note": "Two hoots, 8/10 (starts at 1.4 s)."
+ },
+ {
+  "name": "bird",
+  "kind": "shot",
+  "note": "Bird song, 8/10 (starts at 0.9 s)."
+ },
+ {
+  "name": "deer_snort",
+  "kind": "shot",
+  "note": "Puff of air, 7/10, harsh top: low-pass."
+ },
+ {
+  "name": "coat_rustle",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "phone_shutter",
+  "kind": "shot",
+  "note": ""
+ },
+ {
+  "name": "meow",
+  "kind": "shot",
+  "note": "Three cat meows, 8/10 each."
+ },
+ {
+  "name": "meow_b",
+  "kind": "shot",
+  "note": "Three cat meows, 8/10 each."
+ },
+ {
+  "name": "meow_c",
+  "kind": "shot",
+  "note": "Three cat meows, 8/10 each."
+ },
+ {
+  "name": "meow_ask",
+  "kind": "shot",
+  "note": "Short high meow, 7/10."
+ },
+ {
+  "name": "meow_short",
+  "kind": "shot",
+  "note": "Same take as meow_ask: use a shorter cut, a little higher."
+ },
+ {
+  "name": "trill",
+  "kind": "shot",
+  "note": "First take: chirrup followed by a small meow, 8/10 (chirrup at 0.35-0.6 s, meow at 0.9-1.3 s). Second take (_b): vibrating trill, 7/10."
+ },
+ {
+  "name": "trill_b",
+  "kind": "shot",
+  "note": "First take: chirrup followed by a small meow, 8/10 (chirrup at 0.35-0.6 s, meow at 0.9-1.3 s). Second take (_b): vibrating trill, 7/10."
+ },
+ {
+  "name": "cat_yawn",
+  "kind": "shot",
+  "note": "Thin drawn-out meow, 7/10: play it lower and softer, add some breath."
+ },
+ {
+  "name": "startle",
+  "kind": "shot",
+  "note": "Sharp meow, 7/10, a bit harsh: use only the first 0.3 s, softened."
+ },
+ {
+  "name": "portal_low",
+  "kind": "shot",
+  "note": "Deep hum, 6/10."
+ },
+ {
+  "name": "portal_whoosh",
+  "kind": "shot",
+  "note": "First take is airy but hissy, second (_b) low and round: layer them, low-pass the first."
+ },
+ {
+  "name": "portal_whoosh_b",
+  "kind": "shot",
+  "note": "First take is airy but hissy, second (_b) low and round: layer them, low-pass the first."
+ },
+ {
+  "name": "frost_melt",
+  "kind": "shot",
+  "note": "Fine crackle, 8/10."
+ }
+]

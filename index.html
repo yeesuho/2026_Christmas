@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>2026 Christmas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="크리스마스 카드 속으로 떠나는 작은 여행" />
+    <meta name="theme-color" content="#7a1f22" />
+    <link rel="canonical" href="https://2026christmas.yeesuho.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="2026 Christmas" />
+    <meta property="og:title" content="2026 Christmas" />
+    <meta property="og:description" content="크리스마스 카드 속으로 떠나는 작은 여행" />
+    <meta property="og:url" content="https://2026christmas.yeesuho.com/" />
+    <meta property="og:image" content="https://2026christmas.yeesuho.com/og/2026-christmas.png" />
+    <meta property="og:image:secure_url" content="https://2026christmas.yeesuho.com/og/2026-christmas.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="메리 크리스마스, 올 한 해 감사했습니다, 따뜻한 연말 보내세요. 창가에서 잠든 치즈 고양이와 눈 내린 마을이 그려진 크리스마스 카드"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="2026 Christmas" />
+    <meta name="twitter:description" content="크리스마스 카드 속으로 떠나는 작은 여행" />
+    <meta name="twitter:image" content="https://2026christmas.yeesuho.com/og/2026-christmas.png" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <!-- Net.ts asks again for everything that gets lost on the way; the first scripts and the style sheet have nobody but this -->
+    <script>
+      (function () {
+        var KEY = '2026-christmas/again',
+          gone = false;
+        function show(text) {
+          var f = document.getElementById('fallback'),
+            i = f && f.querySelector('img');
+          if (!f) return addEventListener('DOMContentLoaded', show.bind(null, text));
+          i.src = i.dataset.src;
+          document.getElementById('fallback-text').textContent = text;
+          document.getElementById('veil').className = 'off';
+          f.hidden = false;
+        }
+        function lost() {
+          show('그림을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+        }
+        // loading anew without a connection would end on the error page of the browser, so the page itself is asked for first
+        function again(ms) {
+          setTimeout(function () {
+            fetch(location.href, { cache: 'no-store' })
+              .then(function (r) {
+                if (!r.ok) throw r.status;
+                location.reload();
+              })
+              .catch(function () {
+                again(3000);
+              });
+          }, ms);
+        }
+        addEventListener(
+          'error',
+          function (e) {
+            var s = e.target,
+              n = 3;
+            if (gone) return;
+            if (!window.begun && /SyntaxError/.test(e.message) && /\/assets\//.test(e.filename)) {
+              gone = true;
+              return show('이 브라우저에서는 그림을 열 수 없어요. 최신 Chrome이나 Safari에서 열어 주세요.');
+            }
+            if (!s || !(s.tagName === 'SCRIPT' || s.rel === 'stylesheet')) return;
+            gone = true;
+            try {
+              n = +sessionStorage.getItem(KEY) || 0;
+              if (n < 3) sessionStorage.setItem(KEY, n + 1);
+              else sessionStorage.removeItem(KEY);
+            } catch (x) {
+              n = 3; // nothing can be counted here: better a button than a circle without end
+            }
+            if (n > 2) return lost();
+            again([700, 2500, 6000][n]);
+            setTimeout(lost, 30000);
+          },
+          true,
+        );
+        addEventListener('load', function () {
+          try {
+            if (!gone) sessionStorage.removeItem(KEY);
+          } catch (x) {}
+        });
+      })();
+    </script>
+    <link rel="preload" as="font" href="./fonts/gowun-batang.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <canvas id="view" tabindex="0" aria-label="미술관에 걸린 크리스마스 카드. 그림을 누르면 카드 속 마을로 들어갑니다."></canvas>
+    <div id="veil">
+      <p role="status">로딩 중입니다</p>
+      <!-- not read aloud: a voice would count all the way to a hundred -->
+      <span id="percent" aria-hidden="true">0%</span>
+    </div>
+    <div id="ui"></div>
+    <div id="fallback" hidden>
+      <img data-src="./textures/card.webp" alt="메리 크리스마스, 올 한 해 감사했습니다, 따뜻한 연말 보내세요" />
+      <p id="fallback-text"></p>
+      <button id="fallback-retry" type="button" onclick="location.reload()">다시 시도</button>
+    </div>
+    <noscript
+      ><img src="./textures/card.webp" alt="메리 크리스마스 카드" style="width: 100%" />
+      <p>이 작품을 보려면 자바스크립트를 켜 주세요.</p></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

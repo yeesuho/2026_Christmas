@@ -1,0 +1,19 @@
+# Netlify and Cloudflare Pages read this file, Vercel reads vercel.json next to it.
+# The build writes the version of its content into the address of every file, so browsers may keep them for a year;
+# only the page itself has to be asked for again.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+/m/*
+  Cache-Control: public, max-age=31536000, immutable
+/textures/*
+  Cache-Control: public, max-age=31536000, immutable
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache

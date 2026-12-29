@@ -1,0 +1,4 @@
+{
+  "textures": ["card", "env_hall", "oakfloor_c", "lm_front", "wall_c", "wall_n", "oak_c", "oak_n", "oak_r"],
+  "models": ["museum_front", "frame"]
+}

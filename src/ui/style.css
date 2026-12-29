@@ -1,0 +1,875 @@
+/* Night plum, antique gold and warm cream: one set of inks for the red hall and the blue village. */
+@font-face {
+  font-family: 'Gowun Batang';
+  src: url('/fonts/gowun-batang.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --paper: #20142a;
+  --glass: rgb(28 17 38 / 0.46);
+  --gold: #d2ad6d;
+  --line: rgb(210 173 109 / 0.42);
+  --hair: rgb(210 173 109 / 0.2);
+  --cream: #f6ecd9;
+  --dim: rgb(246 236 217 / 0.68);
+  --serif: 'Gowun Batang', 'Noto Serif KR', 'Nanum Myeongjo', AppleMyungjo, Batang, serif;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --t: env(safe-area-inset-top, 0px);
+  --r: env(safe-area-inset-right, 0px);
+  --b: env(safe-area-inset-bottom, 0px);
+  --l: env(safe-area-inset-left, 0px);
+  /* how high the notices stand */
+  --at: calc(max(92px, 11vh) + var(--b));
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #6d1f20;
+  overscroll-behavior: none;
+  font-family: var(--serif);
+  font-synthesis: none;
+  color: var(--cream);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+}
+#view.pick {
+  cursor: pointer;
+}
+#view:active {
+  cursor: grabbing;
+}
+
+/* ---------------------------------------------------------------- the first moments */
+/* in front of everything: nothing behind it can be touched before it opens */
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  background: #6d1f20;
+  text-align: center;
+  word-break: keep-all;
+  touch-action: none;
+  transition:
+    opacity 0.9s ease,
+    visibility 0s 0.9s;
+}
+#veil.ask {
+  cursor: pointer;
+}
+#veil.off {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#veil p {
+  margin: 0;
+  font-size: clamp(20px, 0.55vw + 15px, 24px);
+  animation: breathe 2.8s ease-in-out infinite;
+}
+/* hangs below the words, which stay in the middle also when the number is gone */
+#percent {
+  position: absolute;
+  inset: calc(50% + 1.5em) 0 auto;
+  font-size: clamp(16px, 0.4vw + 12.5px, 19px);
+  color: var(--dim);
+}
+#veil.ask #percent {
+  visibility: hidden;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------------------------------------------------------------- shared parts */
+#ui {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+.sheet:focus {
+  outline: none;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  padding: 0 6px 1px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- the button in the corner */
+.gear,
+.shut {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.gear {
+  position: absolute;
+  top: calc(16px + var(--t));
+  right: calc(16px + var(--r));
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--cream);
+  opacity: 0.82;
+  pointer-events: auto;
+  transition:
+    opacity 0.4s,
+    box-shadow 0.4s;
+}
+.gear svg,
+.shut svg {
+  width: 23px;
+  height: 23px;
+  transition: transform 0.7s var(--ease);
+}
+.gear:focus-visible {
+  opacity: 1;
+}
+#ui.quiet .gear,
+#ui.open .gear {
+  opacity: 0;
+  visibility: hidden; /* out of reach for keys and screen readers, too, but only once it has faded */
+  pointer-events: none;
+  transition:
+    opacity 0.4s,
+    box-shadow 0.4s,
+    visibility 0s 0.4s;
+}
+
+/* ---------------------------------------------------------------- settings: a small printed programme */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 8 20 / 0.12);
+  opacity: 0;
+  visibility: hidden;
+  touch-action: none;
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.4s;
+}
+.sheet {
+  position: absolute;
+  top: calc(16px + var(--t));
+  right: calc(16px + var(--r));
+  display: flex;
+  flex-direction: column;
+  width: 376px;
+  max-height: calc(100vh - 32px - var(--t) - var(--b));
+  max-height: calc(100dvh - 32px - var(--t) - var(--b));
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 0 22px 60px rgb(10 4 16 / 0.5);
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.35s,
+    transform 0.5s var(--ease),
+    visibility 0s 0.5s;
+}
+/* a hairline frame whose corners bow inwards, as on old concert programmes */
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 12px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23d2ad6d' stroke-opacity='.5'%3E%3Cpath d='M10.5.5h15a10 10 0 0 0 10 10v15a10 10 0 0 0-10 10h-15a10 10 0 0 0-10-10v-15a10 10 0 0 0 10-10Z'/%3E%3C/svg%3E")
+    12;
+  pointer-events: none;
+}
+#ui.open .sheet,
+#ui.open .scrim {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+.sheet header {
+  flex: none;
+  position: relative;
+  padding: 25px 64px 0;
+  text-align: center;
+}
+.sheet h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+}
+.sheet header::after,
+.caption::before {
+  content: '';
+  display: block;
+  width: 92px;
+  height: 9px;
+  margin: 9px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 9'%3E%3Cpath d='M0 4.5h37M55 4.5h37' stroke='%23d2ad6d' stroke-opacity='.7'/%3E%3Cpath d='M46 0c.4 3.2 1.3 4.1 4.5 4.5-3.2.4-4.1 1.3-4.5 4.5-.4-3.2-1.3-4.1-4.5-4.5 3.2-.4 4.1-1.3 4.5-4.5Z' fill='%23d2ad6d'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.shut {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: var(--dim);
+}
+
+.pages {
+  flex: 1;
+  min-height: 0;
+  margin: 4px 9px 9px;
+  padding: 8px 21px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 12px calc(100% - 26px), transparent);
+}
+.part {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: first baseline;
+  column-gap: 12px;
+  padding: 9px 0;
+}
+.part + .part,
+.page + .page {
+  border-top: 1px solid var(--hair);
+}
+.part.wide {
+  display: block;
+}
+.part.ends {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.part h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--gold);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+.row:has(small) + .row {
+  margin-top: 5px;
+}
+.name {
+  margin: 0;
+  word-break: keep-all;
+}
+.name small {
+  display: block;
+  margin-top: 1px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+.part > div > p.name {
+  padding: 9px 0 8px;
+}
+.track {
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 22px;
+  border: 1px solid rgb(246 236 217 / 0.4);
+  border-radius: 11px;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(246 236 217 / 0.62);
+  transition:
+    transform 0.35s var(--ease),
+    background 0.3s;
+}
+[aria-checked='true'] > .track {
+  border-color: var(--gold);
+  background: rgb(210 173 109 / 0.24);
+}
+[aria-checked='true'] > .track::after {
+  background: var(--gold);
+  transform: translateX(20px);
+}
+.row.mute {
+  opacity: 0.45;
+}
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  margin: 2px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.choice::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--n));
+  background: rgb(210 173 109 / 0.2);
+  box-shadow: inset 0 -1px var(--gold);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.4s var(--ease);
+}
+.choice button {
+  position: relative;
+  min-height: 44px;
+  font-size: calc(15px * var(--fit, 1));
+  color: var(--dim);
+  transition: color 0.3s;
+}
+.choice button + button {
+  border-left: 1px solid var(--hair);
+}
+.choice [aria-checked='true'] {
+  color: var(--cream);
+}
+.part.wide > .row {
+  color: var(--gold);
+  font-size: 15px;
+}
+.sign {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+}
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  inset: 5px 0;
+  background: currentColor;
+  transition: transform 0.4s var(--ease);
+}
+.sign::after {
+  transform: rotate(90deg);
+}
+[aria-expanded='true'] > .sign::after {
+  transform: none;
+}
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  scroll-margin-bottom: 28px;
+  transition:
+    grid-template-rows 0.4s var(--ease),
+    visibility 0s 0.4s;
+}
+.fold.on {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.sheet dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 18px;
+  align-items: center;
+  margin: 2px 0 10px;
+  font-size: 15px;
+}
+.sheet dt {
+  color: var(--dim);
+}
+.sheet dd {
+  margin: 0;
+  word-break: keep-all;
+}
+.quiet {
+  min-height: 44px;
+  padding: 0 15px;
+  font-size: 15.5px;
+  transition: color 0.3s;
+}
+
+.quiet.faint {
+  flex: 100%;
+  min-height: 40px;
+  font-size: 14.5px;
+  color: var(--dim);
+}
+
+/* a finger does not hover, and would leave the last button it touched lit */
+@media (hover: hover) {
+  .gear:hover {
+    opacity: 1;
+  }
+  .gear:hover,
+  #fallback a:hover,
+  #fallback button:hover {
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+  .gear:hover svg {
+    transform: rotate(45deg);
+  }
+  .shut:hover svg {
+    transform: rotate(90deg);
+  }
+  .shut:hover,
+  .choice button:hover {
+    color: var(--cream);
+  }
+  .quiet:hover {
+    color: var(--gold);
+  }
+}
+
+/* ---------------------------------------------------------------- one voice for every notice */
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: var(--at);
+  width: max-content;
+  max-width: min(620px, calc(100vw - 48px - var(--l) - var(--r)));
+  margin: 0;
+  font-size: clamp(20px, 0.55vw + 15px, 24px);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  text-align: center;
+  word-break: keep-all;
+  text-wrap: balance;
+  color: var(--cream);
+  text-shadow:
+    0 0 3px rgb(22 11 28 / 0.85),
+    0 0 8px rgb(22 11 28 / 0.6),
+    0 1px 18px rgb(22 11 28 / 0.55);
+  opacity: 0;
+  transform: translate(-50%, var(--up, 0));
+  transition:
+    opacity 0.45s ease,
+    transform 0.4s var(--ease),
+    bottom 0.4s var(--ease);
+  pointer-events: none;
+}
+.caption::before {
+  margin: 0 auto 8px;
+}
+.spoken .caption {
+  opacity: 1;
+  transition-duration: 0.9s, 0.4s, 0.4s;
+}
+/* dusk gathers at the lower edge of the picture while somebody speaks, so that cream reads on lamplit snow as well */
+.dusk {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--at) + 160px);
+  opacity: 0;
+  background: linear-gradient(
+    transparent,
+    rgb(22 11 28 / 0.06) 32px,
+    rgb(22 11 28 / 0.2) 64px,
+    rgb(22 11 28 / 0.4) 96px,
+    rgb(22 11 28 / 0.56) 132px,
+    rgb(22 11 28 / 0.64) 180px,
+    rgb(22 11 28 / 0.68) 270px
+  );
+  transition: opacity 0.6s ease;
+}
+.spoken .dusk {
+  opacity: 0.55;
+  transition-duration: 0.9s;
+}
+/* the invitation stands there from the start: the bright hall keeps its light */
+.spoken.inviting .dusk {
+  opacity: 0.3;
+}
+.spoken.play .dusk {
+  opacity: 1;
+}
+/* while arrows of light lie on the ground, line and dusk go to the upper edge: down there they would cover what they speak of */
+.high .caption {
+  top: calc(max(64px, 8vh) + var(--t));
+  bottom: auto;
+}
+.high .dusk {
+  inset: 0 0 auto;
+  height: calc(max(64px, 8vh) + 170px + var(--t));
+  transform: scaleY(-1);
+}
+.inviting .caption > span {
+  animation: blink 2.8s 0.9s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.22;
+  }
+}
+
+/* ---------------------------------------------------------------- what the cat can do here */
+.do {
+  position: absolute;
+  left: 50%;
+  bottom: calc(26px + var(--b));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 22px 1px 18px;
+  border-radius: 22px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 17px;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgb(24 10 26 / 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.35s,
+    transform 0.45s var(--ease),
+    background 0.2s,
+    visibility 0s 0.45s;
+}
+.offer .do {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+/* ---------------------------------------------------------------- touch */
+.pads {
+  position: absolute;
+  right: calc(18px + var(--r));
+  bottom: calc(22px + var(--b));
+  display: none;
+  --pad: 64px;
+  grid-template: repeat(2, var(--pad)) / repeat(2, var(--pad));
+  gap: 10px;
+}
+.touch.play .pads {
+  display: grid;
+}
+.pad {
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: calc(15px * var(--fit, 1));
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgb(24 10 26 / 0.6);
+  touch-action: none;
+  pointer-events: auto;
+  transition: background 0.2s;
+}
+.pad:first-child {
+  grid-column: 2;
+}
+/* held upright one stands right below the other */
+@media (orientation: portrait) {
+  .pads {
+    grid-template-columns: var(--pad);
+  }
+  .pad:first-child {
+    grid-column: 1;
+  }
+}
+.pad.down,
+.do.down {
+  background: rgb(210 173 109 / 0.5);
+}
+.stick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: rgb(28 17 38 / 0.24);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* at rest it waits in the corner and shows where the thumb goes */
+.touch.play .stick {
+  display: grid;
+  transform: translate(calc(26px + var(--l)), calc(100vh - 146px - var(--b)));
+  transform: translate(calc(26px + var(--l)), calc(100dvh - 146px - var(--b)));
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.touch.play .stick.on {
+  opacity: 1;
+}
+.stick i {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgb(246 236 217 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(246 236 217 / 0.5);
+}
+.touch.play .do {
+  left: auto;
+  right: calc(18px + var(--r));
+  bottom: calc(174px + var(--b));
+  padding: 0 24px 1px;
+  transform: translateY(6px);
+}
+.touch.play.offer .do {
+  transform: none;
+}
+.touch .do kbd {
+  display: none;
+}
+/* the notices stay above the pads, and one step higher while there is something to do */
+.touch.play {
+  --at: calc(176px + var(--b));
+}
+.touch.play.offer {
+  --at: calc(236px + var(--b));
+}
+#ui.open .pads,
+#ui.open .stick,
+#ui.open .do {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 560px) {
+  .caption {
+    font-size: 19px;
+  }
+  .spoken.inviting .dusk {
+    opacity: 0.45;
+  }
+  .gear {
+    top: calc(12px + var(--t));
+    right: calc(12px + var(--r));
+  }
+  .scrim {
+    background: rgb(14 8 20 / 0.42);
+  }
+  .sheet {
+    inset: auto 0 0;
+    width: auto;
+    max-height: calc(100vh - 56px - var(--t));
+    max-height: calc(100dvh - 56px - var(--t));
+    padding-bottom: var(--b);
+    border-radius: 14px 14px 0 0;
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  .sheet::before {
+    inset: 8px 8px calc(8px + var(--b));
+  }
+  .sheet header {
+    touch-action: none;
+  }
+  .pages {
+    padding: 0 19px 10px;
+  }
+}
+@media (max-height: 480px) {
+  :root,
+  .touch.play,
+  .touch.play.offer {
+    --at: calc(24px + var(--b));
+  }
+  /* with a mouse the offer stands in the middle, too: the line goes above it */
+  #ui.play:not(.touch) {
+    --at: calc(84px + var(--b));
+  }
+  .caption {
+    max-width: min(520px, calc(100vw - 48px));
+    font-size: 18px;
+  }
+  .touch.play .caption {
+    max-width: calc(100vw - 356px - var(--l) - var(--r));
+  }
+  .high .caption {
+    top: calc(14px + var(--t));
+  }
+  .high .dusk {
+    height: calc(130px + var(--t));
+  }
+  .pads {
+    --pad: 58px;
+    bottom: calc(14px + var(--b));
+  }
+  .touch.play .do {
+    bottom: calc(152px + var(--b));
+  }
+  .sheet {
+    top: calc(8px + var(--t));
+    right: calc(8px + var(--r));
+    width: min(690px, calc(100vw - 16px - var(--l) - var(--r)));
+    max-height: calc(100vh - 16px - var(--t) - var(--b));
+    max-height: calc(100dvh - 16px - var(--t) - var(--b));
+  }
+  .sheet header {
+    padding-top: 17px;
+  }
+  .sheet header::after {
+    margin-top: 4px;
+  }
+  .shut {
+    top: 10px;
+  }
+  .pages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 6px 21px 10px;
+  }
+  .page {
+    padding-right: 20px;
+  }
+  .page + .page {
+    padding: 0 0 0 20px;
+    border: 0;
+    border-left: 1px solid var(--hair);
+  }
+  .part {
+    padding: 4px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+  .inviting .caption > span,
+  #veil p {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- when the village cannot open */
+#fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 26px;
+  padding: 24px;
+  overflow: auto;
+  background: var(--paper);
+  text-align: center;
+}
+#fallback img {
+  width: min(88vw, 780px);
+  max-height: 62vh;
+  object-fit: contain;
+  outline: 1px solid var(--line);
+  outline-offset: 9px;
+}
+#fallback p {
+  margin: 6px 0 0;
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+#fallback a,
+#fallback button {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 30px 1px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 23px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 16px;
+  transition: box-shadow 0.3s;
+}
